@@ -85,3 +85,5 @@ I loaded my assembly using thoose scripts:
 
 """
 are they wrong ? tell me on my forum post!
+
+https://answers.unity.com/questions/1584625/dynamic-dll-assetbundle-prefab-missing-component-e.html
