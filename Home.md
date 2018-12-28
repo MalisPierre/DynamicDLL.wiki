@@ -65,6 +65,7 @@ It seems that assetBundles do not ccheck for the loaded assembly when trying to 
 I loaded my assembly using thoose scripts:
 
 """
+
     static byte[] loadFile(string filename)
     {
         FileStream fs = new FileStream(filename, FileMode.Open);
@@ -80,6 +81,7 @@ I loaded my assembly using thoose scripts:
         byte[] rawAssembly = loadFile(AssemblyPath);
         return AppDomain.CurrentDomain.Load(rawAssembly);
     }
+
 
 """
 are they wrong ? tell me on my forum post!
