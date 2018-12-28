@@ -1,12 +1,14 @@
-This project was made in an attempt to make runtime DLL load / pre-complied c# scripts.
+# This project was made in an attempt to make runtime DLL load / pre-complied c# scripts.
 
 The project has some problems regarding how the assetbundle load a prefab:
 dynimically loaded DLL seems to not allow assetbundle to find the correct assembly/Namespace/assets despite the 
 fact that I can do it myself without any problems:
 
-TestCase Scenario:
+_______________________________________________
+### TestCase Scenario:
 
-A) STATIC DLL
+### A) STATIC DLL
+
 To check if the DLL are working when they are static:
 1) open the scene "Assets/Scenes/StaticScene"
 2) Copy "DynamicDLL/Data/DynamicModule.dll" inside your Asset Folder
@@ -22,7 +24,10 @@ If the player move that means :
 -The Asset Bundle works, has a valid reference to DynamicModule.dll|DynamicModule|PlayerScript(Assembly|Namespace|Class)
 -The DLL works fine if statically loaded from the UnityEditor before runtime
 
-B) DYNAMIC DLL
+
+______________________________________
+### B) DYNAMIC DLL
+
 To check if the DLL are working when they are dynimically loaded:
 1) open the scene "Assets/scenes/DynamicScene"
 2) Remove the DynamicDLL from the Asset Folder (no more preloaded, only load at runtime from outside the project)
@@ -36,8 +41,10 @@ Dynimically load the prefab with the script attached to it. Allwo player to move
 Actual results:
 The script PlayerScript cannot be resolved for some reason. Possibly the DLL is not loaded correcly
 Scenario 3 will show however that the DLL seems to e correcly loaded:
+_____________________________
 
-C) DYNAMIC DLL, LOAD SYMBOLS
+### C) DYNAMIC DLL, LOAD SYMBOLS
+
 When Dynimically loaded, check if PlayerScript exist.
 1) open the scene "Assets/scenes/AlternativeDynamicScene"
 2) Remove the DynamicDLL from the Asset Folder (no more preloaded, only load at runtime from outside the project)
@@ -53,7 +60,7 @@ The component is successfully added to the prefab and the player can move using 
 
 _________________________
 
-Summary:
+### Summary:
 It seems that assetBundles do not ccheck for the loaded assembly when trying to resolve monobehavior symbols.
 I loaded my assembly using thoose scripts:
 
